@@ -8,7 +8,7 @@ install.packages("leaflet")
 
 rm(list=ls()) 
 
-library(feather)
+#library(feather)
 library(sf)
 library(leaflet)
 library(sf)
@@ -32,7 +32,7 @@ str(regions$region)
 
 # Import files
 # General datafile
-df <- read_feather(here::here("output", "file4analysisWP2_1_COVID.feather"))
+df <- read_csv(here::here("output", "file4analysisWP2_1_COVID.csv"))
 # Only for post-COVID WP2_1. 
 any(grepl("region",names(df)))
 grep("region",names(df), value=TRUE)

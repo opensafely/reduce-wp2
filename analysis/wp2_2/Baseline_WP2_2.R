@@ -7,22 +7,24 @@ rm(list=ls())
 
 today=Sys.Date()
 
+dir_create(here::here("output", "wp2_2"), recurse = TRUE)
+dir_create(here::here("output", "wp2_2", "checks"), recurse = TRUE)
+dir_create(here::here("output", "wp2_2", "tables"), recurse = TRUE)
+
 #install.packages("tableone")
 
 # Load packages
 library(lubridate)
 library(dplyr)
 library(tableone)
-library(feather)
+#library(feather)
 
-#string <-"/workspace/test/"
 
 
 #variable is df$NT
-# To add NP2HF (cts) and NP2HF_cat
 
 # COVID
-df <- read_feather(here::here("output", "file4analysisWP2_2_COVID.feather"))
+df <- read_csv(here::here("output", "file4analysisWP2_2_COVID.csv"))
 COVID <- 1
 # Post_COVID
 #df <- read_feather(here::here("test", "file4analysisWP2_2_postCOVID.feather"))
@@ -47,10 +49,9 @@ nrow(df1)
 
 Table <- CreateTableOne(vars=convar, strata="sex", data=df1)
 tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,minMax=TRUE)
-write.csv(tab1,paste0("/workspace/output/wp2_2/checks/","check_WP2_2, COVID_",COVID,"_",Sys.Date(),".csv")) 
+#write.csv(tab1,paste0("/workspace/output/wp2_2/checks/","check_WP2_2, COVID_",COVID,"_",Sys.Date(),".csv")) 
 
-
-
+write.csv(tab1,here::here("output", "wp2_2", "checks", paste0("check_WP2_2, COVID_",COVID,"_",Sys.Date(),".csv")))          
 
 # All have NT==1
 df1 <- subset(df, NT==1) 
@@ -64,10 +65,9 @@ df8 <- subset(df, NT==1 & deprived=="Bottom quintile")
 df9 <- subset(df, NT==1 & deprived=="Not deprived")
 df10 <- subset(df, NT==1 & obesity==1)
 df11 <- subset(df, NT==1 & obesity==0)
-table(df$deprived, df$sex)
-write.csv(tab1,paste0("/workspace/output/wp2_2/checks/","deprived_by_sex, COVID_",COVID,"_",Sys.Date(),".csv")) 
 
-
+table(df$NT)          
+nrow(df)
 datasets <- list(df1=df1, 
                  df2=df2, df3=df3, df4=df4,
                  df5=df5, df6=df6,
@@ -87,8 +87,9 @@ for (nm in names(datasets)) {
                           test=FALSE, smd=F)
   tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,cramVars="sex")
   
-  write.csv(tab1,paste0("/workspace/output/wp2_2/checks/",nm,"_baseline table WP2_2, COVID_",COVID,"_",Sys.Date(),".csv")) 
-
+ # write.csv(tab1,paste0("/workspace/output/wp2_2/checks/",nm,"_baseline table WP2_2, COVID_",COVID,"_",Sys.Date(),".csv")) 
+  write.csv(tab1,here::here("output", "wp2_2", "tables", paste0(nm,"_baseline table WP2_2, COVID_",COVID,"_",Sys.Date(),".csv"))            )
+  
 }
 
 

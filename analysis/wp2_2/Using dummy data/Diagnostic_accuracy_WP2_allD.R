@@ -11,11 +11,11 @@ rm(list=ls())
 library(epitools)
 library(pROC)
 library(dplyr)
-library(feather)
+#library(feather)
 
 # Load dataset
 # COVID
-df <- read_feather(here::here("output", "file4analysisWP2_2_COVID.feather"))
+df <- read_csv(here::here("output", "file4analysisWP2_2_COVID.csv"))
 
 # TEMP######################################
 # boost dataset and range of NT values to try to get the code working

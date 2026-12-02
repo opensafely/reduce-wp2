@@ -8,7 +8,11 @@ rm(list=ls())
 library(lubridate)
 library(dplyr)
 library(readr)
-library(feather)
+#library(feather)
+
+dir_create(here::here("output", "wp2_2"), recurse = TRUE)
+dir_create(here::here("output", "wp2_2", "checks"), recurse = TRUE)
+
 
 # Load data 
 # This is dummy data and not including the final set of variables   
@@ -36,8 +40,92 @@ counts <- data.frame(
   count_non_NA = sum(!is.na(df$nt1_date))
 )
 
-write.csv(counts,paste0("/workspace/output/wp2_2/checks/check_no1stNPdate","_",Sys.Date(),".csv"), row.names=FALSE) 
+#write.csv(counts,paste0("/workspace/output/wp2_2/checks/check_no1stNPdate","_",Sys.Date(),".csv"), row.names=FALSE) 
+write.csv(counts,here::here("output", "wp2_2", "checks", paste0("check_no1stNPdate_", Sys.Date(), ".csv")))
 
+# TEMP CODE - FOR DUMMY DATASET ONLY ###########################################
+
+# Extracts all columns with "COPD" in their name
+vars <- names(df)[grep("copd",names(df))]
+vars
+
+set.seed(123)
+n <- nrow(df)
+
+summary(df$bmi_value)
+df$bmi_value <- ifelse(
+  runif(n)<0.2,
+  NA,
+  runif(n, min=18, max=35)
+)
+summary(df$bmi_value)
+
+summary(df$weight)
+df$weight <- runif(n, min=45, max=80)
+summary(df$weight)
+
+summary(df$height)
+df$height <- runif(n, min=1.45, max=1.95)
+summary(df$height)
+
+summary(df$last_cholesterol_value)
+df$last_cholesterol_value <- ifelse(
+  runif(n)<0.1,
+  NA,
+  runif(n, min=1, max=10)
+)
+summary(df$last_cholesterol_value)
+
+summary(df$diasbp_value)
+
+df$diasbp_value<-ifelse(
+  runif(n)<0.05,
+  NA,
+  runif(n, min=60, max=140)
+)
+
+summary(df$sysbp_value)
+
+df$sysbp_value<-ifelse(
+  runif(n)<0.05,
+  NA,
+  runif(n, min=100, max=145)
+)
+
+df$obesity_sus_date <- as.Date("2019-03-30")
+df$obesity_primary_date <- as.Date("2019-01-30")
+# approx 50% missing
+df$obesity_sus_date[runif(n)<0.5] <- NA
+df$obesity_primary_date[runif(n)<0.5] <- NA
+
+df$first_copd_date <- as.Date("2019-03-30")
+# approx 40% missing
+df$first_copd_date[runif(n)<0.4] <- NA
+
+nrow(df)
+
+df2 <- df
+df3 <- df
+df4 <- df
+
+df5 <- df
+df6 <- df
+df7 <- df
+
+df <- bind_rows(df, df2, df3, df4, df5, df6, df7)
+nrow(df)
+table(df$imd_quintile)
+df8 <- df
+df8$sex <- "female"
+df$imd_quintile<-"1 (most deprived)"
+df9<-df
+df9$imd_quintile<-"2"
+df <- bind_rows(df,df8, df9)
+
+table(df$imd_quintile)
+rm(df2,df3,df4,df5,df6,df7,df8)
+
+# END OF TEMP CODE #############################################################
 
 # Start date and end dates define the population - applied by Charlotte 
 # COVID start date 1/1/20, end date 31/3/24  
@@ -69,7 +157,10 @@ counts <- data.frame(
   count = sum(df$np_pre_index==TRUE, na.rm = TRUE)
 )
 
-write.csv(counts,paste0("/workspace/output/wp2_2/checks/check_NPtest_beforeindex","_",Sys.Date(),".csv"), row.names=FALSE) 
+#write.csv(counts,paste0("/workspace/output/wp2_2/checks/check_NPtest_beforeindex","_",Sys.Date(),".csv"), row.names=FALSE) 
+write.csv(counts,here::here("output", "wp2_2", "checks", paste0("NPtest_beforeindex", Sys.Date(), ".csv")))
+
+
 
 # Exclude if before
 df <-df[df$np_pre_index==FALSE,]
@@ -84,7 +175,9 @@ counts <- data.frame(
               na.rm = TRUE)
 )
 
-write.csv(counts,paste0("/workspace/output/wp2_2/checks/check_HFdiag_beforecohortentry","_",Sys.Date(),".csv"), row.names=FALSE) 
+#write.csv(counts,paste0("/workspace/output/wp2_2/checks/check_HFdiag_beforecohortentry","_",Sys.Date(),".csv"), row.names=FALSE) 
+write.csv(counts,here::here("output", "wp2_2", "checks", paste0("check_HFdiag_beforecohortentry", Sys.Date(), ".csv")))
+
 
 # Exclude if before 
 df <-df[!(!is.na(df$hf_diagnosis_date) & !is.na(df$nt1_date) & df$hf_diagnosis_date<df$nt1_date),]
@@ -98,7 +191,8 @@ counts <- data.frame(
               na.rm = TRUE)
 )
 
-write.csv(counts,paste0("/workspace/output/wp2_2/checks/check_BNPtest_beforecohortentry","_",Sys.Date(),".csv"), row.names=FALSE) 
+#write.csv(counts,paste0("/workspace/output/wp2_2/checks/check_BNPtest_beforecohortentry","_",Sys.Date(),".csv"), row.names=FALSE) 
+write.csv(counts,here::here("output", "wp2_2", "checks", paste0("check_BNPtest_beforecohortentry", Sys.Date(), ".csv")))
 
 
 # Exclude 
@@ -129,7 +223,9 @@ df <- df %>%
 # Age
 df$age<- as.numeric(difftime(df$patient_index_date,df$birth_date, units="days"))/365.25
 summary(df$age)
-jpeg("/workspace/output/wp2_2/checks/age.jpeg")
+#jpeg("/workspace/output/wp2_2/checks/age.jpeg")
+jpeg(here::here("output","wp2_2","checks","age.jpeg"))
+
 hist(df$age)
 dev.off()
 
@@ -154,21 +250,34 @@ df <- df %>%
   ))
 summary(df$bmi)
 sum(df$bmi!=0, na.rm=TRUE)
+jpeg(here::here("output","wp2_2","checks","bmi.jpeg"))
 
-jpeg("/workspace/output/wp2_2/checks/bmi.jpeg")
+#jpeg("/workspace/output/wp2_2/checks/bmi.jpeg")
 hist(df$bmi)
 dev.off()
 
 # Systolic BP
 summary(df$sbp)
 jpeg("/workspace/output/wp2_2/checks/sbp.jpeg")
+jpeg(here::here("output","wp2_2","checks","sbp.jpeg"))
+
 hist(df$sbp)
 dev.off()
 
 # Diastolic BP
 summary(df$dbp)
-jpeg("/workspace/output/wp2_2/checks/dbp.jpeg")
+#jpeg("/workspace/output/wp2_2/checks/dbp.jpeg")
+jpeg(here::here("output","wp2_2","checks","dbp.jpeg"))
+
 hist(df$dbp)
+dev.off()
+
+# Cholesterol
+summary(df$cholesterol)
+#jpeg("/workspace/output/wp2_2/checks/cholesterol.jpeg")
+jpeg(here::here("output","wp2_2","checks","cholesterol.jpeg"))
+
+hist(df$cholesterol)
 dev.off()
 
 
@@ -178,11 +287,7 @@ table(df$ethnicity_cat)
 # Sex
 table(df$sex)
 
-# Cholesterol
-summary(df$cholesterol)
-jpeg("/workspace/output/wp2_2/checks/cholesterol.jpeg")
-hist(df$cholesterol)
-dev.off()
+
 
 # COPD
 any(grepl("copd",names(df)))
@@ -298,7 +403,9 @@ df$NT <- ifelse(is.na(df$nt1_date),0,1)
 table(df$NT)
 
 summary(df$nt1_result)
-jpeg("/workspace/output/wp2_2/checks/nt1_result.jpeg")
+#jpeg("/workspace/output/wp2_2/checks/nt1_result.jpeg")
+jpeg(here::here("output","wp2_2","checks","nt1_result.jpeg"))
+
 hist(df$nt1_result)
 dev.off()
 
@@ -313,7 +420,9 @@ df$NT2HF<- as.numeric(difftime(df$diag_date,df$nt1_date, units="days"))
 str(df$NT2HF)
 
 summary(df$NT2HF)
-jpeg("/workspace/output/wp2_2/checks/NT2HF.jpeg")
+#jpeg("/workspace/output/wp2_2/checks/NT2HF.jpeg")
+jpeg(here::here("output","wp2_2","checks","NT2HF.jpeg"))
+
 hist(df$NT2HF)
 dev.off()
 
@@ -325,12 +434,40 @@ df$NT2HF_cat <- factor(df$NT2HF_cat, levels = 0:2, labels = c("< 2 weeks","2-6 w
 prop.table(table(df$NT2HF_cat))*100
 table(df$NT2HF_cat)
 
+
+# Variables to check
+vars <- c("diag", "NT", "NT2HF_cat")
+
+
+# Create frequency tables
+frequency_tables <- map_dfr(vars, function(v) {
+  df %>%
+    count(Value = .data[[v]], name = "Frequency") %>%
+    mutate(
+      Variable = v,
+      Value = as.character(Value),
+      Percentage = round(100 * Frequency / sum(Frequency), 2)
+    ) %>%
+    select(Variable, Value, Frequency, Percentage)
+})
+
+
+# Save results
+write.csv(
+  frequency_tables,
+  here::here("output", "wp2_2", "checks", "frequency_tables.csv"), row.names=FALSE)
+
+
+
+
+
 # May only select certain variables
 # keep <- c(......)
 # df <- df[,keep]
 
 # Save file for analysis
 # Using feather as it compresses and preserves column types
-write_feather(df,"/workspace/output/file4analysisWP2_2_COVID.feather")
+#write_csv(df,"/workspace/output/file4analysisWP2_2_COVID.csv")
+write.csv(df,here::here("output", "file4analysisWP2_2_COVID.csv"), row.names=FALSE)
 
 

@@ -11,9 +11,15 @@ rm(list=ls())
 library(lubridate)
 library(dplyr)
 library(readr)
-library(feather)
+#library(feather)
 library(survival)   # survSplit
 library(ggplot2)
+
+
+dir_create(here::here("output", "wp2_1"), recurse = TRUE)
+dir_create(here::here("output", "wp2_1", "figures"), recurse = TRUE)
+
+
 
 # Load data 
 # This is dummy data 
@@ -25,7 +31,7 @@ library(ggplot2)
 
 # Select dataset
 # COVID
-df <- read_feather(here::here("output", "file4analysisWP2_1_COVID.feather"))
+df <- read_csv(here::here("output", "file4analysisWP2_1_COVID.csv"))
 
 # Post-COVID
 # df <-.....  
@@ -129,7 +135,9 @@ print(annual)
 # Plot: line + points + shaded ribbon (CI) + errorbars
 #-----------------------------------------
 
-jpeg("/workspace/output/wp2_1/figures/incidence rates.jpeg")
+#jpeg("/workspace/output/wp2_1/figures/incidence rates.jpeg")
+jpeg(here::here("output","wp2_1","figures","incidence rates.jpeg"))
+
 p <- ggplot(annual, aes(x = year, y = rate)) +
   geom_line() +
   geom_point(size = 2) +

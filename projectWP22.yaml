@@ -29,7 +29,7 @@ actions:
     needs:[diabetes_algo_wp2_2]
     outputs:
       highly_sensitive:
-        data: output/file4analysisWP2_2_COVID.feather
+        data: output/file4analysisWP2_2_COVID.csv
       moderately_sensitive:
         csv: output/wp2_2/checks/check_*.csv
         figs: output/wp2_2/checks/*.jpeg      
