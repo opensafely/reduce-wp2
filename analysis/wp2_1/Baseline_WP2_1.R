@@ -9,13 +9,16 @@ today=Sys.Date()
 
 
 
-install.packages("tableone")
+#install.packages("tableone")
+
+
 
 # Load packages
 library(lubridate)
 library(dplyr)
 #library(feather)
-library(tableone)
+#library(tableone)
+library(gtsummary)
 library(fs)
 library(purrr)
 library(readr)
@@ -73,22 +76,53 @@ datasets <- list(df1=df1, df2=df2,
 df1 <- subset(df, symp==1) 
 nrow(df1)
 
-Table <- CreateTableOne(vars=convar, strata="sex", data=df1)
-tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,minMax=TRUE)
-write.csv(tab1,here::here("output", "wp2_1", "checks", paste0("check_WP2_1, COVID_",COVID,"_",Sys.Date(),".csv"))
+Table <- tbl_summary(
+  df1, include=c(age, ethnicity_cat, smoking,ihd,copd,sbp,dbp,
+                   cholesterol, hypertension, ckd,obesity, diabetes, deprived, 
+                   homeless, carehome, LD, housebound, NP2symp,near_echo, near_echoref,
+                   substance_abuse, smi, non_english_sp, NP2symp_cat, near_np), 
+  by= sex, 
+  missing="no"
 )
 
 
+
+# Table <- CreateTableOne(vars=convar, strata="sex", data=df1)
+# tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,minMax=TRUE)
+# write.csv(tab1,here::here("output", "wp2_1", "checks", paste0("check_WP2_1, COVID_",COVID,"_",Sys.Date(),".csv")))
+
+Table %>%
+  as_gt() %>%
+  gt::gtsave(here::here("output", "wp2_1", "tables", paste0("check_WP2_1, COVID_",COVID,"_",Sys.Date(),".docx")))
+
 for (nm in names(datasets)) {
-  
+
   dat <- datasets[[nm]]
-# includeNA=TRUE includes NA as a regular factor level and not missing
-  Table <- CreateTableOne(vars=Vars, strata="sex", factorVars = FactorVars, data=dat,
-                          test=FALSE, smd=F)
-  tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,cramVars="sex")
-  
-  write.csv(tab1,here::here("output", "wp2_1", "tables", paste0(nm,"_baseline table WP2_1, COVID_",COVID,"_",Sys.Date(),".csv"))            )
-            
+  Table <- tbl_summary(
+    dat, include=c(age, ethnicity_cat, smoking,ihd,copd,sbp,dbp,
+                   cholesterol, hypertension, ckd,obesity, diabetes, deprived, 
+                   homeless, carehome, LD, housebound, NP2symp,near_echo, near_echoref,
+                   substance_abuse, smi, non_english_sp, NP2symp_cat, near_np), 
+    by= sex, 
+    missing="no"
+       )
+  Table %>%
+    as_gt() %>%
+    gt::gtsave(here::here("output", "wp2_1", "checks", paste0(nm, "check_WP2_1, COVID_",COVID,"_",Sys.Date(),".docx")))
 }
+
+# for (nm in names(datasets)) {
+#   
+#   dat <- datasets[[nm]]
+# # includeNA=TRUE includes NA as a regular factor level and not missing
+#   Table <- CreateTableOne(vars=Vars, strata="sex", factorVars = FactorVars, data=dat,
+#                           test=FALSE, smd=F)
+#   tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,cramVars="sex")
+#   
+#   write.csv(tab1,here::here("output", "wp2_1", "tables", paste0(nm,"_baseline table WP2_1, COVID_",COVID,"_",Sys.Date(),".csv"))            )
+#             
+# }
+
+
 
   

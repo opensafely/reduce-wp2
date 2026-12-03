@@ -14,7 +14,10 @@ today=Sys.Date()
 library(lubridate)
 library(dplyr)
 library(tableone)
-library(feather)
+#library(arrow)
+library(readr)
+library(here)
+library(fs)
 
 #string <-"/workspace/test/"
 
@@ -23,10 +26,10 @@ library(feather)
 # To add NP2symp (cts) and NP2symp_cat
 
 # COVID
-df <- read_feather(here::here("output", "file4analysisWP2_1_COVID.feather"))
+df <- read_csv(here::here("output", "file4analysisWP2_1_COVID.csv"))
 COVID <- 1
 # Post_COVID
-#df <- read_feather(here::here("test", "file4analysisWP2_1_postCOVID.feather"))
+#df <- read_csv(here::here("test", "file4analysisWP2_1_postCOVID.csv"))
 #COVID <- 0
 
 Vars <- c("age", "sex",  "ethnicity_cat", "smoking","ihd", "copd","sbp","dbp",
@@ -70,11 +73,11 @@ write.csv(tab1,paste0("/workspace/output/wp2_1/checks/","deprived_by_sex, COVID_
 df1 <- subset(df, symp==1) 
 nrow(df1)
 
-Table <- CreateTableOne(vars=convar, strata="sex", data=df1)
-tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,minMax=TRUE)
-write.csv(tab1,paste0("/workspace/output/wp2_1/checks/","check_WP2_1, COVID_",COVID,"_",Sys.Date(),".csv")) 
 
-
+# 
+# Table <- CreateTableOne(vars=convar, strata="sex", data=df1)
+# tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,minMax=TRUE)
+# write.csv(tab1,here::here("output", "wp2_1", "checks", paste0("check_WP2_1, COVID_",COVID,"_",Sys.Date(),".csv")))
 
 for (nm in names(datasets)) {
   
