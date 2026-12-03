@@ -46,7 +46,7 @@ actions:
     run: r:v2 analysis/Rate_WP2_1.R
     needs: [wp2_1_processing]
     outputs:
-      moderately sensitive:
+      moderately_sensitive:
         figs: output/wp2_1/figures/*.jpeg
        
   #WP2.2
