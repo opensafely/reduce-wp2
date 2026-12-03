@@ -70,7 +70,7 @@ actions:
       highly_sensitive:
         dataset: output/dataset_wp2_2.csv.gz
 
- wp2_2_processing:
+  wp2_2_processing:
     run: r:v2 analysis/wp2_2/Data_prep_WP2_1.R
     needs: [diabetes_algo_wp2_2]
     outputs:
@@ -98,7 +98,7 @@ actions:
     run: r:v2 analysis/ROC_plot_by_gender.R
     needs: [wp2_2_processing]
     outputs:
-      moderately sensitive:
+      moderately_sensitive:
         figs: output/wp2_2/figures/*.tiff
  
  
