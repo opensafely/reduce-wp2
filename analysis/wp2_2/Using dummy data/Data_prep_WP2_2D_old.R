@@ -116,7 +116,10 @@ df8$sex <- "female"
 df$imd_quintile<-"1 (most deprived)"
 df <- bind_rows(df,df8)
 table(df$imd_quintile)
-rm(df2,df3,df4,df5,df6,df7,df8)
+df9<-df
+df9$imd_quintile<-"2"
+df <- bind_rows(df,df8, df9)
+rm(df2,df3,df4,df5,df6,df7,df8,df9)
 
 # END OF TEMP CODE #############################################################
 

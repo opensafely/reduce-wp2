@@ -21,10 +21,6 @@ dir_create(here::here("output", "wp2_1", "checks"), recurse = TRUE)
 
 # Load data 
 
-# df <- read_csv(here::here("test", "tmp_dataset_wp2_2.csv.gz"),show_col_types = FALSE)
-# df <- read.csv("/workspace/test/tmp_dataset_wp2_2.csv.gz", header=TRUE)
-# old datafiles
-
 
 #Select dataset
 #COVID
@@ -57,88 +53,6 @@ counts <- data.frame(
 counts
 write.csv(counts,here::here("output", "wp2_1", "checks", paste0("check_no1stHFsympdate_", Sys.Date(), ".csv")))
 
-# TEMP CODE - FOR DUMMY DATASET ONLY ###########################################
-set.seed(123)
-n <- nrow(df)
-
-summary(df$bmi_value)
-df$bmi_value <- ifelse(
-  runif(n)<0.2,
-  NA,
-  runif(n, min=18, max=35)
-)
-summary(df$bmi_value)
-
-summary(df$weight)
-df$weight <- runif(n, min=45, max=80)
-summary(df$weight)
-
-summary(df$height)
-df$height <- runif(n, min=1.45, max=1.95)
-summary(df$height)
-
-summary(df$last_cholesterol_value)
-df$last_cholesterol_value <- ifelse(
-  runif(n)<0.1,
-  NA,
-  runif(n, min=1, max=10)
-)
-summary(df$last_cholesterol_value)
-
-summary(df$diasbp_value)
-
-df$diasbp_value<-ifelse(
-  runif(n)<0.05,
-  NA,
-  runif(n, min=60, max=140)
-)
-
-summary(df$sysbp_value)
-
-df$sysbp_value<-ifelse(
-  runif(n)<0.05,
-  NA,
-  runif(n, min=100, max=145)
-)
-
-
-df$obesity_sus_date <- as.Date("2019-03-30")
-df$obesity_primary_date <- as.Date("2019-01-30")
-# approx 50% missing
-df$obesity_sus_date[runif(n)<0.5] <- NA
-df$obesity_primary_date[runif(n)<0.5] <- NA
-
-t <- subset(df, select=c("obesity_sus_date","obesity_primary_date"))
-rm(t)
-
-# Just make near symptoms and echos after symptom date for symplicity
-df$np_near_symptom_first <- df$first_hfsymptom_date + sample(1:93, nrow(df), replace=TRUE)
-# approx 10% missing
-df$np_near_symptom_first[runif(n)<0.1] <- NA
-df$diff <- as.numeric(difftime(df$np_near_symptom_first,df$first_hfsymptom_date, units="days"))
-summary(df$diff)
-df$diff <- NULL
-df$np_near_symptom <- ifelse(is.na(df$np_near_symptom_first),FALSE,TRUE)
-table(df$np_near_symptom)
-
-df$echo_done_near_symptom <- df$np_near_symptom
-df$echo_ref_near_symptom <- df$np_near_symptom
-
-
-nrow(df)
-
-df2 <- df
-df3 <- df
-df4 <- df
-df5 <- df
-df6 <- df
-df7 <- df
-
-df <- bind_rows(df, df2, df3, df4, df5, df6, df7)
-nrow(df)
-table(df$np_near_symptom)
-rm(df2,df3,df4,df5,df6,df7)
-# END OF TEMP CODE #############################################################
 
 
 # sum(is.na(df$first_hfsymptom_date))
@@ -188,9 +102,6 @@ write.csv(counts,here::here("output", "wp2_1", "checks", paste0("check_1stNPnear
 # Exclude if before.
 
 df<-df[!(!is.na(df$np_near_symptom_first) & !is.na(df$patient_index_date) & df$np_near_symptom_first<df$patient_index_date),]
-
-
-
 
 
 # Check no HF symptoms before patient_index_date
@@ -316,8 +227,6 @@ jpeg(here::here("output","wp2_1","checks","cholesterol.jpeg"))
 
 hist(df$cholesterol)
 dev.off()
-
-
 
 # Ethnicity
 table(df$ethnicity_cat)

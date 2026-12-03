@@ -12,8 +12,12 @@ library(lubridate)
 library(dplyr)
 library(readr)
 #library(feather)
-library(survival)   # survSplit
+library(survival)
 library(ggplot2)
+library(lubridate)
+library(purrr)
+library(here)
+library(fs)
 
 
 dir_create(here::here("output", "wp2_1"), recurse = TRUE)
@@ -22,12 +26,6 @@ dir_create(here::here("output", "wp2_1", "figures"), recurse = TRUE)
 
 
 # Load data 
-# This is dummy data 
-
-# df <- read_csv(here::here("test", "tmp_dataset_wp2_2.csv.gz"),show_col_types = FALSE)
-# df <- read.csv("/workspace/test/tmp_dataset_wp2_2.csv.gz", header=TRUE)
-# old datafiles
-
 
 # Select dataset
 # COVID
@@ -54,9 +52,6 @@ table(df$event)
 
 
 # Check end_date (censor or event date) is after the start date
-#isTRUE(!is.na(df$np_near_symptom_first) & df$np_near_symptom_first>=df$patient_index_date)
-#temp<-df[, c("np_near_symptom_first","np_near_symptom", "patient_index_date")]
-#sum(!is.na(df$np_near_symptom_first) & df$np_near_symptom_first>=df$patient_index_date)
 sum(!is.na(df$np_near_symptom_first) & df$np_near_symptom_first>=study_start)
 
 df <-df %>% mutate(end_date=pmax(np_near_symptom_first, study_start))

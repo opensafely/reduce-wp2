@@ -7,9 +7,6 @@ rm(list=ls())
 
 today=Sys.Date()
 
-dir_create(here::here("output", "wp2_1"), recurse = TRUE)
-dir_create(here::here("output", "wp2_1", "checks"), recurse = TRUE)
-dir_create(here::here("output", "wp2_1", "tables"), recurse = TRUE)
 
 
 install.packages("tableone")
@@ -17,15 +14,18 @@ install.packages("tableone")
 # Load packages
 library(lubridate)
 library(dplyr)
-library(tableone)
 #library(feather)
+library(tableone)
 library(fs)
+library(purrr)
+library(readr)
+library(here)
 
-#string <-"/workspace/test/"
+dir_create(here::here("output", "wp2_1"), recurse = TRUE)
+dir_create(here::here("output", "wp2_1", "checks"), recurse = TRUE)
+dir_create(here::here("output", "wp2_1", "tables"), recurse = TRUE)
 
 
-#variable is df$symp
-# To add NP2symp (cts) and NP2symp_cat
 
 # COVID
 df <- read_csv(here::here("output", "file4analysisWP2_1_COVID.csv"))
@@ -75,10 +75,8 @@ nrow(df1)
 
 Table <- CreateTableOne(vars=convar, strata="sex", data=df1)
 tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,minMax=TRUE)
-#write.csv(tab1,paste0("/workspace/output/wp2_1/checks/","check_WP2_1, COVID_",COVID,"_",Sys.Date(),".csv")) 
 write.csv(tab1,here::here("output", "wp2_1", "checks", paste0("check_WP2_1, COVID_",COVID,"_",Sys.Date(),".csv"))
 )
-
 
 
 for (nm in names(datasets)) {
@@ -89,7 +87,6 @@ for (nm in names(datasets)) {
                           test=FALSE, smd=F)
   tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,cramVars="sex")
   
- # write.csv(tab1,paste0("/workspace/output/wp2_1/tables/",nm,"_baseline table WP2_1, COVID_",COVID,"_",Sys.Date(),".csv")) 
   write.csv(tab1,here::here("output", "wp2_1", "tables", paste0(nm,"_baseline table WP2_1, COVID_",COVID,"_",Sys.Date(),".csv"))            )
             
 }
