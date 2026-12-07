@@ -5,7 +5,7 @@
 
 rm(list=ls()) 
 
-#install.packages("feather")
+install.packages("feather")
 
 # Load packages
 library(lubridate)
@@ -14,7 +14,7 @@ library(purrr)
 library(readr)
 library(here)
 library(fs)
-#library(feather)
+library(feather)
 
 dir_create(here::here("output", "wp2_1"), recurse = TRUE)
 dir_create(here::here("output", "wp2_1", "checks"), recurse = TRUE)
@@ -58,6 +58,88 @@ write.csv(counts,here::here("output", "wp2_1", "checks", paste0("check_no1stHFsy
 # sum(is.na(df$first_hfsymptom_date))
 # table(all(!is.na(df$first_hfsymptom_date)))
 
+# # TEMP CODE - FOR DUMMY DATASET ONLY ###########################################
+# set.seed(123)
+# n <- nrow(df)
+# 
+# summary(df$bmi_value)
+# df$bmi_value <- ifelse(
+#   runif(n)<0.2,
+#   NA,
+#   runif(n, min=18, max=35)
+# )
+# summary(df$bmi_value)
+# 
+# summary(df$weight)
+# df$weight <- runif(n, min=45, max=80)
+# summary(df$weight)
+# 
+# summary(df$height)
+# df$height <- runif(n, min=1.45, max=1.95)
+# summary(df$height)
+# 
+# summary(df$last_cholesterol_value)
+# df$last_cholesterol_value <- ifelse(
+#   runif(n)<0.1,
+#   NA,
+#   runif(n, min=1, max=10)
+# )
+# summary(df$last_cholesterol_value)
+# 
+# summary(df$diasbp_value)
+# 
+# df$diasbp_value<-ifelse(
+#   runif(n)<0.05,
+#   NA,
+#   runif(n, min=60, max=140)
+# )
+# 
+# summary(df$sysbp_value)
+# 
+# df$sysbp_value<-ifelse(
+#   runif(n)<0.05,
+#   NA,
+#   runif(n, min=100, max=145)
+# )
+# 
+# 
+# df$obesity_sus_date <- as.Date("2019-03-30")
+# df$obesity_primary_date <- as.Date("2019-01-30")
+# # approx 50% missing
+# df$obesity_sus_date[runif(n)<0.5] <- NA
+# df$obesity_primary_date[runif(n)<0.5] <- NA
+# 
+# t <- subset(df, select=c("obesity_sus_date","obesity_primary_date"))
+# rm(t)
+# 
+# # Just make near symptoms and echos after symptom date for symplicity
+# df$np_near_symptom_first <- df$first_hfsymptom_date + sample(1:93, nrow(df), replace=TRUE)
+# # approx 10% missing
+# df$np_near_symptom_first[runif(n)<0.1] <- NA
+# df$diff <- as.numeric(difftime(df$np_near_symptom_first,df$first_hfsymptom_date, units="days"))
+# summary(df$diff)
+# df$diff <- NULL
+# df$np_near_symptom <- ifelse(is.na(df$np_near_symptom_first),FALSE,TRUE)
+# table(df$np_near_symptom)
+# 
+# df$echo_done_near_symptom <- df$np_near_symptom
+# df$echo_ref_near_symptom <- df$np_near_symptom
+# 
+# 
+# nrow(df)
+# 
+# df2 <- df
+# df3 <- df
+# df4 <- df
+# df5 <- df
+# df6 <- df
+# df7 <- df
+# 
+# df <- bind_rows(df, df2, df3, df4, df5, df6, df7)
+# nrow(df)
+# table(df$np_near_symptom)
+# rm(df2,df3,df4,df5,df6,df7)
+# # END OF TEMP CODE #############################################################
 
 table(df$np_near_symptom)
 
@@ -462,5 +544,6 @@ table(df$np_near_symptom)
 # Save file for analysis
 # Using feather as it compresses and preserves column types
 #write_feather(df,"/workspace/output/file4analysisWP2_1_COVID.feather")
-write.csv(df,here::here("output", "file4analysisWP2_1_COVID.csv"), row.names=FALSE)
+write_feather(df,here::here("output", "file4analysisWP2_1_COVID.feather"))
+#write_feather(df,here::here("analysis", "dummy data","dummyWP1.feather"))
 

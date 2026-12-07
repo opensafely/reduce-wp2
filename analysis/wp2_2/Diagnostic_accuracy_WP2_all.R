@@ -10,7 +10,7 @@ rm(list=ls())
 library(epitools)
 library(pROC)
 library(dplyr)
-#library(feather)
+library(feather)
 library(readr)
 library(here)
 library(fs)
@@ -20,7 +20,7 @@ dir_create(here::here("output", "wp2_2", "tables"), recurse = TRUE)
 
 # Load dataset
 # COVID
-df <- read_csv(here::here("output", "file4analysisWP2_2_COVID.csv"))
+df <- read_feather(here::here("output", "file4analysisWP2_2_COVID.feather"))
 
 nrow(df)
 

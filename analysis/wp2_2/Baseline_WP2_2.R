@@ -14,7 +14,7 @@ today=Sys.Date()
 library(lubridate)
 library(dplyr)
 #library(tableone)
-#library(feather)
+library(feather)
 library(readr)
 library(here)
 library(fs)
@@ -28,7 +28,9 @@ dir_create(here::here("output", "wp2_2", "tables"), recurse = TRUE)
 #variable is df$NT
 
 # COVID
-df <- read_csv(here::here("output", "file4analysisWP2_2_COVID.csv"))
+df <- read_feather(here::here("output", "file4analysisWP2_2_COVID.feather"))
+#df <- read_feather(here::here("analysis", "dummy data", "dummyWP2.feather"))
+
 COVID <- 1
 # Post_COVID
 #df <- read_feather(here::here("test", "file4analysisWP2_2_postCOVID.feather"))
@@ -51,11 +53,13 @@ FactorVars <-  c("sex", "ethnicity_cat","smoking", "ihd", "copd",
 df1 <- subset(df, NT==1) 
 nrow(df1)
 
+# Using TableOne - not available in OS
 # Table <- CreateTableOne(vars=convar, strata="sex", data=df1)
 # tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,minMax=TRUE)
 # write.csv(tab1,here::here("output", "wp2_2", "checks", paste0("check_WP2_2, COVID_",COVID,"_",Sys.Date(),".csv")))          
 
 
+# Using gtsummary
 Table <- tbl_summary(
   df1, include=c(age, ethnicity_cat, smoking,ihd,copd,sbp,dbp,
                  cholesterol, hypertension, ckd,obesity, diabetes, deprived, 
@@ -66,9 +70,15 @@ Table <- tbl_summary(
 )
 
 
-Table %>%
-  as_gt() %>%
-  gt::gtsave(here::here("output", "wp2_2", "tables", paste0("check_WP2_2, COVID_",COVID,"_",Sys.Date(),".docx")))
+tab_df<-as_tibble(Table)
+write.csv(tab_df,here::here("output", "wp2_2", "checks", paste0("check_WP2_2, COVID_",COVID,"_",Sys.Date(),".csv")))
+
+
+# Too slow
+
+# Table %>%
+#   as_gt() %>%
+#   gt::gtsave(here::here("output", "wp2_2", "tables", paste0("check_WP2_2, COVID_",COVID,"_",Sys.Date(),".docx")))
 
 
 # All have NT==1
@@ -111,13 +121,21 @@ for (nm in names(datasets)) {
     by= sex, 
     missing="no"
   )
-  Table %>%
-    as_gt() %>%
-    gt::gtsave(here::here("output", "wp2_2", "tables", paste0(nm, "check_WP2_2, COVID_",COVID,"_",Sys.Date(),".docx")))
+  
+  
+  tab_df<-as_tibble(Table)
+  write.csv(tab_df,here::here("output", "wp2_2", "checks", paste0(nm,"check_WP2_2, COVID_",COVID,"_",Sys.Date(),".csv")))
+  
+  
+  # too slow 
+  
+  # Table %>%
+  #   as_gt() %>%
+  #   gt::gtsave(here::here("output", "wp2_2", "tables", paste0(nm, "check_WP2_2, COVID_",COVID,"_",Sys.Date(),".docx")))
 }
 
 
-
+# Using TableOne
 # for (nm in names(datasets)) {
 #   
 #   dat <- datasets[[nm]]

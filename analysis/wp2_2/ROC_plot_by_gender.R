@@ -6,19 +6,20 @@ rm(list=ls())
 library(epitools)
 library(pROC)
 library(dplyr)
-#library(feather)
+library(feather)
 library(readr)
 library(here)
 library(fs)
 
-
-# Load dataset
-# COVID
-df <- read_csv(here::here("output", "file4analysisWP2_2_COVID.csv"))
-
 dir_create(here::here("output", "wp2_2"), recurse = TRUE)
 dir_create(here::here("output", "wp2_2", "tables"), recurse = TRUE)
 dir_create(here::here("output", "wp2_2", "figures"), recurse = TRUE)
+
+# Load dataset
+# COVID
+df <- read_feather(here::here("output", "file4analysisWP2_2_COVID.feather"))
+
+
 
 
 dt1 <-subset(df, sex=="male")

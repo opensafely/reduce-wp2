@@ -16,7 +16,7 @@ today=Sys.Date()
 # Load packages
 library(lubridate)
 library(dplyr)
-#library(feather)
+library(feather)
 #library(tableone)
 library(gtsummary)
 library(fs)
@@ -31,10 +31,12 @@ dir_create(here::here("output", "wp2_1", "tables"), recurse = TRUE)
 
 
 # COVID
-df <- read_csv(here::here("output", "file4analysisWP2_1_COVID.csv"))
+df <- read_feather(here::here("output", "file4analysisWP2_1_COVID.feather"))
+#df <- read_feather(here::here("analysis", "dummy data", "dummyWP1.feather"))
+
 COVID <- 1
 # Post_COVID
-#df <- read_csv(here::here("output", "file4analysisWP2_1_postCOVID.csv"))
+#df <- read_feather(here::here("output", "file4analysisWP2_1_postCOVID.feather"))
 #COVID <- 0
 
 Vars <- c("age", "sex",  "ethnicity_cat", "smoking","ihd", "copd","sbp","dbp",
@@ -76,24 +78,34 @@ datasets <- list(df1=df1, df2=df2,
 df1 <- subset(df, symp==1) 
 nrow(df1)
 
-Table <- tbl_summary(
-  df1, include=c(age, ethnicity_cat, smoking,ihd,copd,sbp,dbp,
-                   cholesterol, hypertension, ckd,obesity, diabetes, deprived, 
-                   homeless, carehome, LD, housebound, NP2symp,near_echo, near_echoref,
-                   substance_abuse, smi, non_english_sp, NP2symp_cat, near_np), 
-  by= sex, 
-  missing="no"
-)
 
-
-
+# Using TableOne - not available in OS
 # Table <- CreateTableOne(vars=convar, strata="sex", data=df1)
 # tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,minMax=TRUE)
 # write.csv(tab1,here::here("output", "wp2_1", "checks", paste0("check_WP2_1, COVID_",COVID,"_",Sys.Date(),".csv")))
 
-Table %>%
-  as_gt() %>%
-  gt::gtsave(here::here("output", "wp2_1", "tables", paste0("check_WP2_1, COVID_",COVID,"_",Sys.Date(),".docx")))
+
+# Using gtsummary 
+
+Table <- tbl_summary(
+  df1, include=c(age, ethnicity_cat, smoking,ihd,copd,sbp,dbp,
+                 cholesterol, hypertension, ckd,obesity, diabetes, deprived, 
+                 homeless, carehome, LD, housebound, NP2symp,near_echo, near_echoref,
+                 substance_abuse, smi, non_english_sp, NP2symp_cat, near_np), 
+  by= sex, 
+  missing="no"
+)
+
+tab_df<-as_tibble(Table)
+write.csv(tab_df,here::here("output", "wp2_1", "checks", paste0("check_WP2_1, COVID_",COVID,"_",Sys.Date(),".csv")))
+
+# Too slow
+
+# Table %>%
+#   as_gt() %>%
+#   gt::gtsave(here::here("output", "wp2_1", "tables", paste0("check_WP2_1, COVID_",COVID,"_",Sys.Date(),".docx")))
+
+
 
 for (nm in names(datasets)) {
 
@@ -106,11 +118,18 @@ for (nm in names(datasets)) {
     by= sex, 
     missing="no"
        )
-  Table %>%
-    as_gt() %>%
-    gt::gtsave(here::here("output", "wp2_1", "checks", paste0(nm, "check_WP2_1, COVID_",COVID,"_",Sys.Date(),".docx")))
+  
+  tab_df<-as_tibble(Table)
+  write.csv(tab_df,here::here("output", "wp2_1", "checks", paste0(nm,"check_WP2_1, COVID_",COVID,"_",Sys.Date(),".csv")))
+  
+  
+ # too slow 
+  # Table %>%
+  #   as_gt() %>%
+  #   gt::gtsave(here::here("output", "wp2_1", "checks", paste0(nm, "check_WP2_1, COVID_",COVID,"_",Sys.Date(),".docx")))
 }
 
+# Using TableOne - not available in OS
 # for (nm in names(datasets)) {
 #   
 #   dat <- datasets[[nm]]

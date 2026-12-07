@@ -8,7 +8,7 @@ rm(list=ls())
 library(lubridate)
 library(dplyr)
 library(readr)
-#library(feather)
+library(feather)
 library(here)
 library(fs)
 
@@ -40,6 +40,90 @@ counts <- data.frame(
 )
 
 write.csv(counts,here::here("output", "wp2_2", "checks", paste0("check_no1stNPdate_", Sys.Date(), ".csv")))
+
+# # TEMP CODE - FOR DUMMY DATASET ONLY ###########################################
+# 
+# # Extracts all columns with "COPD" in their name
+# vars <- names(df)[grep("copd",names(df))]
+# vars
+# 
+# set.seed(123)
+# n <- nrow(df)
+# 
+# summary(df$bmi_value)
+# df$bmi_value <- ifelse(
+#   runif(n)<0.2,
+#   NA,
+#   runif(n, min=18, max=35)
+# )
+# summary(df$bmi_value)
+# 
+# summary(df$weight)
+# df$weight <- runif(n, min=45, max=80)
+# summary(df$weight)
+# 
+# summary(df$height)
+# df$height <- runif(n, min=1.45, max=1.95)
+# summary(df$height)
+# 
+# summary(df$last_cholesterol_value)
+# df$last_cholesterol_value <- ifelse(
+#   runif(n)<0.1,
+#   NA,
+#   runif(n, min=1, max=10)
+# )
+# summary(df$last_cholesterol_value)
+# 
+# summary(df$diasbp_value)
+# 
+# df$diasbp_value<-ifelse(
+#   runif(n)<0.05,
+#   NA,
+#   runif(n, min=60, max=140)
+# )
+# 
+# summary(df$sysbp_value)
+# 
+# df$sysbp_value<-ifelse(
+#   runif(n)<0.05,
+#   NA,
+#   runif(n, min=100, max=145)
+# )
+# 
+# df$obesity_sus_date <- as.Date("2019-03-30")
+# df$obesity_primary_date <- as.Date("2019-01-30")
+# # approx 50% missing
+# df$obesity_sus_date[runif(n)<0.5] <- NA
+# df$obesity_primary_date[runif(n)<0.5] <- NA
+# 
+# df$first_copd_date <- as.Date("2019-03-30")
+# # approx 40% missing
+# df$first_copd_date[runif(n)<0.4] <- NA
+# 
+# nrow(df)
+# 
+# df2 <- df
+# df3 <- df
+# df4 <- df
+# 
+# df5 <- df
+# df6 <- df
+# df7 <- df
+# 
+# df <- bind_rows(df, df2, df3, df4, df5, df6, df7)
+# nrow(df)
+# table(df$imd_quintile)
+# df8 <- df
+# df8$sex <- "female"
+# df$imd_quintile<-"1 (most deprived)"
+# df <- bind_rows(df,df8)
+# table(df$imd_quintile)
+# df9<-df
+# df9$imd_quintile<-"2"
+# df <- bind_rows(df,df8, df9)
+# rm(df2,df3,df4,df5,df6,df7,df8,df9)
+# 
+# # END OF TEMP CODE #############################################################
 
 
 # Start date and end dates define the population - applied by Charlotte 
@@ -372,6 +456,7 @@ write.csv(
 
 # Save file for analysis
 # Using feather as it compresses and preserves column types
-write.csv(df,here::here("output", "file4analysisWP2_2_COVID.csv"), row.names=FALSE)
+write_feather(df,here::here("output", "file4analysisWP2_2_COVID.feather"), row.names=FALSE)
+#write_feather(df,here::here("analysis", "dummy data","dummyWP2.feather"))
 
 
