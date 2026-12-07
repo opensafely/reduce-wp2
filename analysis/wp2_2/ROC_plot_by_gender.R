@@ -18,6 +18,7 @@ dir_create(here::here("output", "wp2_2", "figures"), recurse = TRUE)
 # Load dataset
 # COVID
 df <- read_feather(here::here("output", "file4analysisWP2_2_COVID.feather"))
+#df <- read_feather(here::here("analysis", "dummy data", "dummyWP2.feather"))
 
 
 

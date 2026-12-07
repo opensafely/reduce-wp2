@@ -29,7 +29,8 @@ dir_create(here::here("output", "wp2_1", "figures"), recurse = TRUE)
 
 # Select dataset
 # COVID
-df <- read_csv(here::here("output", "file4analysisWP2_1_COVID.csv"))
+df <- read_feather(here::here("output", "file4analysisWP2_1_COVID.feather"))
+#df <- read_feather(here::here("analysis", "dummy data", "dummyWP1.feather"))
 
 # Post-COVID
 # df <-.....  

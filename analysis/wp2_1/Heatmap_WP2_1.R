@@ -18,6 +18,10 @@ library(here)
 library(readr)
 
 
+dir_create(here::here("output", "wp2_1"), recurse = TRUE)
+dir_create(here::here("output", "wp2_1", "figures"), recurse = TRUE)
+
+
 # Boundary datafile
 # Strategic Health Authorities 
 # East of England,SE, EM, SW, London, WM, NE, Y&H, NW (n=9)
@@ -82,6 +86,8 @@ merged<- regions %>%
 
 
 # 4) Plot choropleth with ggplot2
+jpeg(here::here("output","wp2_1","figures","heatmap.jpeg"))
+
 ggplot(merged) +
   geom_sf(aes(fill =Freq), size = 0.15, color = "white") +
   scale_fill_viridis(option = "magma", name = "Value", na.value = "grey80") +
@@ -89,4 +95,4 @@ ggplot(merged) +
   labs(title = "Choropleth of England by region (males)",
        caption = "Data:dummy data") +
   theme(axis.text = element_blank(), axis.ticks = element_blank())
-
+dev.off()
