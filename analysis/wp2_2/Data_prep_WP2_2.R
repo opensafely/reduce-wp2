@@ -229,12 +229,6 @@ head(df$age)
 # df$agecat3 <- with(df, ifelse(age <60,1,
 #                                 ifelse(age<80,2,3)))
 # df$agecat3 <- factor(df$agecat3, labels = c("<60 years", "60-79.9 years", "80 years+"))
-df$agecat3 <- cut(df$age,
-                  breaks = c(-Inf, 50, 75, Inf),
-                  labels = c("<50 years", "50-74 years", "75+ years"),
-                  right = FALSE)
-table(df$agecat3)
-
 
 # BMI
 summary(df$bmi)
