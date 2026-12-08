@@ -17,7 +17,7 @@ library(gtsummary)
 
 dir_create(here::here("output", "wp2_2"), recurse = TRUE)
 dir_create(here::here("output", "wp2_2", "checks"), recurse = TRUE)
-dir_create(here::here("output", "wp2_2", "tables"), recurse = TRUE)
+dir_create(here::here("output", "wp2_2", "Btables"), recurse = TRUE)
 
 
 #variable is df$NT
@@ -249,9 +249,9 @@ head(categorical_all)
 
 
 
-write.csv(continuous_all,here::here("output", "wp2_2", "tables", paste0("continuous_summary, COVID_",COVID,"_",Sys.Date(),".csv")), row.names=FALSE)
-write.csv(categorical_all,here::here("output", "wp2_2", "tables", paste0("categorical_summary, COVID_",COVID,"_",Sys.Date(),".csv")), row.names=FALSE)
-write.csv(sample_sizes_all,here::here("output", "wp2_2", "tables", paste0("sample_sizes, COVID_",COVID,"_",Sys.Date(),".csv")), row.names=FALSE)
+write.csv(continuous_all,here::here("output", "wp2_2", "Btables", paste0("continuous_summary, COVID_",COVID,"_",Sys.Date(),".csv")), row.names=FALSE)
+write.csv(categorical_all,here::here("output", "wp2_2", "Btables", paste0("categorical_summary, COVID_",COVID,"_",Sys.Date(),".csv")), row.names=FALSE)
+write.csv(sample_sizes_all,here::here("output", "wp2_2", "Btables", paste0("sample_sizes, COVID_",COVID,"_",Sys.Date(),".csv")), row.names=FALSE)
 
 # # to compare simple code with TableOne
 # #install.packages("tableone")
@@ -264,7 +264,7 @@ write.csv(sample_sizes_all,here::here("output", "wp2_2", "tables", paste0("sampl
 #                         test=FALSE, smd=F)
 # tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,cramVars="sex")
 # 
-# write.csv(tab1,here::here("output", "wp2_2", "tables", paste0("check_WP2_1, COVID_",COVID,"_",Sys.Date(),".csv")))
+# write.csv(tab1,here::here("output", "wp2_2", "Btables", paste0("check_WP2_1, COVID_",COVID,"_",Sys.Date(),".csv")))
 # 
 
 # # Check distributions of continuous variables using gtsummary - too slow
@@ -290,7 +290,7 @@ write.csv(sample_sizes_all,here::here("output", "wp2_2", "tables", paste0("sampl
 # 
 # # Table %>%
 # #   as_gt() %>%
-# #   gt::gtsave(here::here("output", "wp2_2", "tables", paste0("check_WP2_2, COVID_",COVID,"_",Sys.Date(),".docx")))
+# #   gt::gtsave(here::here("output", "wp2_2", "Btables", paste0("check_WP2_2, COVID_",COVID,"_",Sys.Date(),".docx")))
 
 # 
 # for (nm in names(datasets)) {
@@ -314,7 +314,7 @@ write.csv(sample_sizes_all,here::here("output", "wp2_2", "tables", paste0("sampl
 # 
 #   # Table %>%
 #   #   as_gt() %>%
-#   #   gt::gtsave(here::here("output", "wp2_2", "tables", paste0(nm, "check_WP2_2, COVID_",COVID,"_",Sys.Date(),".docx")))
+#   #   gt::gtsave(here::here("output", "wp2_2", "Btables", paste0(nm, "check_WP2_2, COVID_",COVID,"_",Sys.Date(),".docx")))
 # }
 
 
@@ -367,7 +367,7 @@ write.csv(sample_sizes_all,here::here("output", "wp2_2", "tables", paste0("sampl
 #                           test=FALSE, smd=F)
 #   tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,cramVars="sex")
 #   
-#   write.csv(tab1,here::here("output", "wp2_2", "tables", paste0(nm,"_baseline table WP2_2, COVID_",COVID,"_",Sys.Date(),".csv"))            )
+#   write.csv(tab1,here::here("output", "wp2_2", "Btables", paste0(nm,"_baseline table WP2_2, COVID_",COVID,"_",Sys.Date(),".csv"))            )
 #   
 # }
 

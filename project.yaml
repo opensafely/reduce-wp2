@@ -85,7 +85,7 @@ actions:
     needs: [wp2_2_processing]
     outputs:
       moderately_sensitive:
-        csv: output/wp2_2/tables/*.csv
+        csv: output/wp2_2/Btables/*.csv
         
   wp2_2_diagnostic_all:
     run: r:v2 analysis/Diagnostic_accuracy_WP2_all.R
