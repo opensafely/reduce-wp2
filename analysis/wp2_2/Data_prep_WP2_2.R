@@ -226,9 +226,9 @@ dev.off()
 head(df$age)
 # Age categories
 
-df$agecat3 <- with(df, ifelse(age <50,1,
-                                ifelse(age<75,2,3)))
-df$agecat3 <- factor(df$agecat3, labels = c("<50 years", "50-74.9 years", "75 years+"))
+df$agecat3 <- with(df, ifelse(age <60,1,
+                                ifelse(age<80,2,3)))
+df$agecat3 <- factor(df$agecat3, labels = c("<60 years", "60-79.9 years", "80 years+"))
 
 table(df$agecat3)
 
