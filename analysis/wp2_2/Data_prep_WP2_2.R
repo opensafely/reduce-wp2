@@ -223,12 +223,13 @@ jpeg(here::here("output","wp2_2","checks","age.jpeg"))
 
 hist(df$age)
 dev.off()
-
+head(df$age)
 # Age categories
 
 df$agecat3 <- with(df, ifelse(age <50,1,
                                 ifelse(age<75,2,3)))
-df$agecat3 <- factor(df$agecat3, labels = c("<50 years", "50-75 years", "75 years+"))
+df$agecat3 <- factor(df$agecat3, labels = c("<50 years", "50-74.9 years", "75 years+"))
+
 table(df$agecat3)
 
 
