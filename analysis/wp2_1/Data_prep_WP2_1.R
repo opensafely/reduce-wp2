@@ -5,8 +5,6 @@
 
 rm(list=ls()) 
 
-install.packages("feather")
-
 # Load packages
 library(lubridate)
 library(dplyr)
@@ -14,7 +12,7 @@ library(purrr)
 library(readr)
 library(here)
 library(fs)
-library(feather)
+library(arrow)
 
 dir_create(here::here("output", "wp2_1"), recurse = TRUE)
 dir_create(here::here("output", "wp2_1", "checks"), recurse = TRUE)

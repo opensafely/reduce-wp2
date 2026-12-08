@@ -6,7 +6,7 @@ rm(list=ls())
 library(epitools)
 library(pROC)
 library(dplyr)
-library(feather)
+library(arrow)
 library(readr)
 library(here)
 library(fs)
@@ -19,6 +19,77 @@ dir_create(here::here("output", "wp2_2", "figures"), recurse = TRUE)
 # COVID
 df <- read_feather(here::here("output", "file4analysisWP2_2_COVID.feather"))
 #df <- read_feather(here::here("analysis", "dummy data", "dummyWP2.feather"))
+# NOTE When using dummy data also need to use temp code
+
+table(df$sex)
+
+# # TEMP######################################
+# # boost dataset and range of NT values to try to get the code working
+# 
+# 
+# 
+# td1 <-df
+# summary(td1$nt1_result)
+# td1$nt1_result <- td1$nt1_result*12
+# summary(td1$nt1_result)
+# 
+# td2 <-df
+# summary(td2$nt1_result)
+# td2$nt1_result <- td2$nt1_result*7
+# summary(td2$nt1_result)
+# 
+# 
+# td3 <-df
+# td3$nt1_result <- td3$nt1_result*4
+# 
+# td4 <-df
+# td4$nt1_result <- td4$nt1_result*2
+# 
+# td5 <-df
+# td5$bmi<-42
+# summary(td5$bmi)
+# 
+# td6 <-df
+# td6$diag<-1
+# 
+# td7 <-df
+# 
+# td8 <-df
+# td8$bmi<-16
+# summary(td8$nt1_result)
+# td8$nt1_result <- td8$nt1_result*11
+# summary(td8$nt1_result)
+# 
+# td9 <-df
+# td9$bmi<-24
+# summary(td9$nt1_result)
+# td9$nt1_result <- td9$nt1_result*11
+# summary(td9$nt1_result)
+# 
+# td10 <-df
+# td10$bmi<-32
+# summary(td10$nt1_result)
+# td10$nt1_result <- td10$nt1_result*11
+# 
+# td11 <-df
+# td11$bmi<-37
+# summary(td11$nt1_result)
+# td11$nt1_result <- td11$nt1_result*11
+# 
+# td12<-df
+# table(td12$diag)
+# td12$diag<-1
+# summary(td12$nt1_result)
+# td12$nt1_result <-sample(c(125,400,2000), nrow(td12), replace=TRUE)
+# 
+# 
+# merged <-rbind(td1,td2,td3,td4,td5, td6,td7,td8, td9,td10,td11, td12)
+# df <-merged
+# summary(df$bmi)
+# 
+# rm(td1,td2,td3,td4,td5, td6,td7,td8,td9,td10,td11,td12, merged)
+# # END OF TEMP###########################################
+
 
 
 
@@ -218,12 +289,14 @@ rm(nt1,nt2)
 {
   # save as tiff
  #tiff(filename = paste0("/workspace/output/wp2_2/figures/ROC plot HF incidence by gender.tiff"),
-      tiff(filename = paste0("/workspace/output/wp2_2/figures/ROC plot HF incidence by gender.tiff"),
-       width = 480/72*600, height = 480/72*600, 
-      res = 72/72*600, compression = "lzw")
+      # tiff(filename = paste0("/workspace/output/wp2_2/figures/ROC plot HF incidence by gender.tiff"),
+      #  width = 480/72*600, height = 480/72*600, 
+      # res = 72/72*600, compression = "lzw")
+# save as jpeg  
+  jpeg(here::here("output","wp2_2","figures","ROC plot HF incidence by gender.jpeg"))
+  
+  
   # Series
-  
-  
   NT1 <- tab$Gengp=="male"
   NT2 <- tab$Gengp=="female"
   
