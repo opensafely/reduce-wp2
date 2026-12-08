@@ -219,11 +219,11 @@ df <- df %>%
 # Age
 df$age<- as.numeric(difftime(df$patient_index_date,df$birth_date, units="days"))/365.25
 summary(df$age)
-jpeg(here::here("output","wp2_2","checks","age.jpeg"))
-
-hist(df$age)
-dev.off()
-head(df$age)
+# jpeg(here::here("output","wp2_2","checks","age.jpeg"))
+# 
+# hist(df$age)
+# dev.off()
+# head(df$age)
 # Age categories
 
 # df$agecat3 <- with(df, ifelse(age <60,1,
