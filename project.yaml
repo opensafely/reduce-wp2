@@ -99,7 +99,7 @@ actions:
     needs: [wp2_2_processing]
     outputs:
       moderately_sensitive:
-        figs: output/wp2_2/figures/*.tiff
+        figs: output/wp2_2/figures/*.jpeg
  
  
     
