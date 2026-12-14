@@ -11,6 +11,7 @@ library(readr)
 library(arrow)
 library(here)
 library(fs)
+library(purrr)
 
 dir_create(here::here("output", "wp2_2"), recurse = TRUE)
 dir_create(here::here("output", "wp2_2", "checks"), recurse = TRUE)
@@ -231,7 +232,15 @@ head(df$age)
 
 df$agecat3 <- with(df, ifelse(age <50,1,
                               ifelse(age<75,2,3)))
-df$agecat3 <- factor(df$agecat3, labels = c("<50 years", "50-74.9 years", "75 years+"))
+df$agecat3 <- factor(
+  df$agecat3,
+  levels = c(1, 2, 3),
+  labels = c(
+    "<50 years",
+    "50-74.9 years",
+    "75 years+"
+  )
+)
 table(df$agecat3)
 
 # BMI
@@ -458,7 +467,7 @@ write.csv(
 
 # Save file for analysis
 # Using feather as it compresses and preserves column types
-write_feather(df,here::here("output", "file4analysisWP2_2_COVID.feather"), row.names=FALSE)
+write_feather(df,here::here("output", "file4analysisWP2_2_COVID.feather"))
 #write_feather(df,here::here("analysis", "dummy data","dummyWP2.feather"))
 
 

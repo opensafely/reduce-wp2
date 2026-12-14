@@ -14,6 +14,7 @@ library(readr)
 library(here)
 library(fs)
 library(gtsummary)
+library(tidyverse)
 
 dir_create(here::here("output", "wp2_2"), recurse = TRUE)
 dir_create(here::here("output", "wp2_2", "checks"), recurse = TRUE)
