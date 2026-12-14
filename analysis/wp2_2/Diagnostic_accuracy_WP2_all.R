@@ -230,7 +230,7 @@ for (i in 1:nrow(tab1)){
   rm(i,te,co,dat,y,x,z,lr.pos,lr.neg,or,access,pt)
 }
 
-View(tab1)
+print(tab1)
 
 ##### Female
 
@@ -306,10 +306,10 @@ for (i in 1:nrow(tab2)){
   rm(i,te,co,dat,y,x,z,lr.pos,lr.neg,or,access,pt)
 }
 
-View(tab2)
+print(tab2)
 
 tab3 <- bind_rows(tab1,tab2)
-View(tab3)
+print(tab3)
 
 # Tidy up and format table
 tab3$Cutoff <- as.character(tab3$Cutoff)
@@ -337,7 +337,7 @@ tab4 <- tab4 %>% rename("Cutoff >=125 pg/ml, male"="V1",
 
 tab4 <- tab4[c(2:14),]
 rm(labs, test_lab)  
-View(tab4)
+print(tab4)
 #   Save the table:
 write.csv(tab4,here::here("output", "wp2_2", "tables", paste0("diagnostic_accuracy_by_sex_",btable,"_",Sys.Date(),".csv")),row.names=FALSE)          
 
@@ -433,7 +433,7 @@ for (i in 1:nrow(tab1)){
   rm(i,te,co,dat,y,x,z,lr.pos,lr.neg,or,access,pt)
 }
 
-View(tab1)
+print(tab1)
 
 # Tidy up and format table
 tab1$Cutoff <- as.character(tab1$Cutoff)
@@ -457,7 +457,7 @@ tab2 <- tab2 %>% rename("Cutoff >=125 pg/ml"="V1",
                         "Cutoff >=2000 pg/ml"="V3")
 
 rm(labs, test_lab)  
-View(tab2)
+print(tab2)
 #   Save the table:
 write.csv(tab2,here::here("output", "wp2_2", "tables", paste0("diagnostic_accuracy_underwt_",btable,"_",Sys.Date(),".csv")),row.names=FALSE)          
 
@@ -537,7 +537,7 @@ for (i in 1:nrow(tab1)){
   rm(i,te,co,dat,y,x,z,lr.pos,lr.neg,or,access,pt)
 }
 
-View(tab1)
+print(tab1)
 
 # Tidy up and format table
 tab1$Cutoff <- as.character(tab1$Cutoff)
@@ -561,7 +561,7 @@ tab2 <- tab2 %>% rename("Cutoff >=125 pg/ml"="V1",
                         "Cutoff >=2000 pg/ml"="V3")
 
 rm(labs, test_lab)  
-View(tab2)
+print(tab2)
 #   Save the table:
 write.csv(tab2,here::here("output", "wp2_2", "tables", paste0("diagnostic_accuracy_normalwt_",btable,"_",Sys.Date(),".csv")),row.names=FALSE)          
 
@@ -642,7 +642,7 @@ for (i in 1:nrow(tab1)){
   rm(i,te,co,dat,y,x,z,lr.pos,lr.neg,or,access,pt)
 }
 
-View(tab1)
+print(tab1)
 
 # Tidy up and format table
 tab1$Cutoff <- as.character(tab1$Cutoff)
@@ -666,7 +666,7 @@ tab2 <- tab2 %>% rename("Cutoff >=125 pg/ml"="V1",
                         "Cutoff >=2000 pg/ml"="V3")
 
 rm(labs, test_lab)  
-View(tab2)
+print(tab2)
 #   Save the table:
 write.csv(tab2,here::here("output", "wp2_2", "tables", paste0("diagnostic_accuracy_overwt_",btable,"_",Sys.Date(),".csv")),row.names=FALSE)          
 
@@ -757,7 +757,7 @@ for (i in 1:nrow(tab1)){
   rm(i,te,co,dat,y,x,z,lr.pos,lr.neg,or,access,pt)
 }
 
-View(tab1)
+print(tab1)
 
 # Tidy up and format table
 tab1$Cutoff <- as.character(tab1$Cutoff)
@@ -781,7 +781,7 @@ tab2 <- tab2 %>% rename("Cutoff >=125 pg/ml"="V1",
                         "Cutoff >=2000 pg/ml"="V3")
 
 rm(labs, test_lab)  
-View(tab2)
+print(tab2)
 #   Save the table:
 write.csv(tab2,here::here("output", "wp2_2", "tables", paste0("diagnostic_accuracy_obesityI_",btable,"_",Sys.Date(),".csv")),row.names=FALSE)          
 
@@ -880,7 +880,7 @@ for (i in 1:nrow(tab1)){
   rm(i,te,co,dat,y,x,z,lr.pos,lr.neg,or,access,pt)
 }
 
-View(tab1)
+print(tab1)
 
 # Tidy up and format table
 tab1$Cutoff <- as.character(tab1$Cutoff)
@@ -904,7 +904,7 @@ tab2 <- tab2 %>% rename("Cutoff >=125 pg/ml"="V1",
                         "Cutoff >=2000 pg/ml"="V3")
 
 rm(labs, test_lab)  
-View(tab2)
+print(tab2)
 #   Save the table:
 write.csv(tab2,here::here("output", "wp2_2", "tables", paste0("diagnostic_accuracy_obesityII_",btable,"_",Sys.Date(),".csv")),row.names=FALSE)          
 
@@ -1003,7 +1003,7 @@ for (i in 1:nrow(tab1)){
   rm(i,te,co,dat,y,x,z,lr.pos,lr.neg,or,access,pt)
 }
 
-View(tab1)
+print(tab1)
 
 # Tidy up and format table
 tab1$Cutoff <- as.character(tab1$Cutoff)
@@ -1027,7 +1027,7 @@ tab2 <- tab2 %>% rename("Cutoff >=125 pg/ml"="V1",
                         "Cutoff >=2000 pg/ml"="V3")
 
 rm(labs, test_lab)  
-View(tab2)
+print(tab2)
 #   Save the table:
 write.csv(tab2,here::here("output", "wp2_2", "tables", paste0("diagnostic_accuracy_obesityIII_",btable,"_",Sys.Date(),".csv")),row.names=FALSE)          
 
