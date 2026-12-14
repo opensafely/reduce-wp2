@@ -1,4 +1,4 @@
-# POS-2026-3018 : REDUCE-HF, an electronic health records study of inequalities in heart failure diagnosis in England x
+# POS-2026-3018 : REDUCE-HF, an electronic health records study of inequalities in heart failure diagnosis in England
 
 [View project description](https://www.opensafely.org/project/pos-2026-3018/)
 
