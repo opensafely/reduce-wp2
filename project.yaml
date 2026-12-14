@@ -7,10 +7,10 @@ actions:
   #WP2.1
   generate_dataset_wp2_1:
     run: ehrql:v1 generate-dataset analysis/dataset_definition/dataset_definition_wp2_1.py --output output/tmp_dataset_wp2_1.csv.gz
+     --dummy-data-file analysis/dummy_data_new/tmp_dataset_wp2_1.csv.gz
     outputs:
       highly_sensitive:
         dataset: output/tmp_dataset_wp2_1.csv.gz
-
 
   diabetes_algo_wp2_1:
     run: diabetes-algo:v0.0.6 --output output/dataset_wp2_1.csv.gz
@@ -51,7 +51,8 @@ actions:
        
   #WP2.2
   generate_dataset_wp2_2:
-    run: ehrql:v1 generate-dataset analysis/dataset_definition/dataset_definition_wp2_2.py --output output/tmp_dataset_wp2_2.csv.gz
+    run: ehrql:v1 generate-dataset analysis/dataset_definition/dataset_definition_wp2_2.py --output output/tmp_dataset_wp2_2.csv.gz 
+     --dummy-data-file analysis/dummy_data_new/tmp_dataset_wp2_2.csv.gz
     outputs:
       highly_sensitive:
         dataset: output/tmp_dataset_wp2_2.csv.gz
