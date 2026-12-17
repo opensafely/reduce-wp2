@@ -31,15 +31,22 @@ COVID <- 1
 #df <- read_feather(here::here("test", "file4analysisWP2_2_postCOVID.feather"))
 #COVID <- 0
 
-Vars <- c("age", "sex",  "ethnicity_cat", "smoking","ihd", "copd","sbp","dbp",
+df <- df %>%
+  mutate(diag = factor(diag,
+                       levels = c(0, 1),
+                       labels = c("noHF", "HF")))
+
+Vars <- c("age", "sex",  "ethnicity_cat", "smoking","ihd", "copd","sbp","dbp","diag",
           "cholesterol", "hypertension", "ckd", "obesity", "diabetes", "deprived", 
           "homeless", "carehome", "LD", "housebound", "NT2HF", 
           "substance_abuse", "smi", "non_english_sp", "NT2HF_cat")
 convar <- c("age", "sbp", "dbp","cholesterol", "NT2HF")
-FactorVars <-  c("sex", "ethnicity_cat","smoking", "ihd", "copd", 
+FactorVars <-  c("sex", "ethnicity_cat","smoking", "ihd", "copd", "diag",
                  "hypertension", "ckd", "obesity", "deprived", 
                  "homeless", "carehome", "LD", "housebound", 
                  "substance_abuse", "smi", "non_english_sp","NT2HF_cat")
+
+
 
 
 # For tables in simplest forms, create functions
@@ -67,10 +74,10 @@ summarise_continuous <- function(data, population) {
         q3 = qs[[1]][3]
         
       ) %>%
-      mutate(sex = "Overall")
+      mutate(diag = "Overall")
     
-    by_sex <- data %>%
-      group_by(sex) %>%
+    by_diag <- data %>%
+      group_by(diag) %>%
       summarise(
         n_total = n(),
         n = sum(!is.na(.data[[v]])),
@@ -93,15 +100,15 @@ summarise_continuous <- function(data, population) {
         .groups = "drop"
       ) %>%
       select(-qs) %>%
-      mutate(sex = as.character(sex))
+      mutate(diag = as.character(diag))
     
-    bind_rows(overall, by_sex) %>%
+    bind_rows(overall, by_diag) %>%
       select(-qs) %>%
       mutate(
         population = population,
         variable = v
       ) %>%
-      select(population, variable, sex, everything())
+      select(population, variable, diag, everything())
     
   }))
 }
@@ -113,18 +120,18 @@ summarise_categorical <- function(data, population) {
     overall <- data %>%
       transmute(level = as.character(.data[[v]])) %>%
       count(level, name = "n") %>%
-      mutate(sex = "Overall")
+      mutate(diag = "Overall")
     
-    by_sex <- data %>%
+    by_diag <- data %>%
       transmute(
-        sex = as.character(sex),
+        diag = as.character(diag),
         level = as.character(.data[[v]])
       ) %>%
-      count(sex, level, name = "n")
+      count(diag, level, name = "n")
     
-    bind_rows(overall, by_sex) %>%
-      complete(sex,level, fill = list(n = 0)) %>%
-      group_by(sex) %>%
+    bind_rows(overall, by_diag) %>%
+      complete(diag,level, fill = list(n = 0)) %>%
+      group_by(diag) %>%
       mutate(
         n_total = sum(n),
         n_nonmissing = sum(n[!is.na(level)]),
@@ -146,7 +153,7 @@ summarise_categorical <- function(data, population) {
         variable = v,
         n_pct = sprintf("%s (%.1f%%)", n, pct_nonmissing)
       ) %>%
-      select(population, variable, sex, everything())
+      select(population, variable, diag, everything())
     
   }))
 }
@@ -188,10 +195,10 @@ for (g in names(subgroups)) {
   
   # Sample sizes
   sample_sizes[[g]] <- bind_rows(
-    tibble(sex = "Overall", n = nrow(dat)),
+    tibble(diag = "Overall", n = nrow(dat)),
     dat %>%
-      count(sex) %>%
-      mutate(sex = as.character(sex))
+      count(diag) %>%
+      mutate(diag = as.character(diag))
   ) %>%
     mutate(population = g)
   
@@ -206,7 +213,7 @@ categorical_all <- bind_rows(categorical_results)
 # Sex is included in FactorVars as well as stratification variable. Want to keep as is for using TableOne.
 # Edit here
 categorical_all <- categorical_all %>%
-  filter(variable != "sex")
+  filter(variable != "diag")
 sample_sizes_all <- bind_rows(sample_sizes)
 
 
@@ -238,7 +245,7 @@ categorical_all <- categorical_all %>%
 # Check for remaining list columns
 any(sapply(continuous_all, is.list))
 
-# Check sample sizes by population and sex
+# Check sample sizes by population and diag
 print(sample_sizes_all, n = Inf)
 
 # Check continuous statistics
@@ -260,7 +267,7 @@ write.csv(sample_sizes_all,here::here("output", "wp2_2", "Btables", paste0("samp
 # df1 <- subset(df, NT==1)
 # nrow(df1)
 # 
-# Table <- CreateTableOne(vars=Vars, strata="sex", factorVars = FactorVars, data=df1,
+# Table <- CreateTableOne(vars=Vars, strata="diag", factorVars = FactorVars, data=df1,
 #                         test=FALSE, smd=F)
 # tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,cramVars="sex")
 # 
@@ -277,7 +284,7 @@ write.csv(sample_sizes_all,here::here("output", "wp2_2", "Btables", paste0("samp
 #                  cholesterol, hypertension, ckd,obesity, diabetes, deprived, 
 #                  homeless, carehome, LD, housebound, NT2HF,NT2HF_cat,
 #                  substance_abuse, smi, non_english_sp), 
-#   by= sex, 
+#   by= diag, 
 #   missing="no"
 # )
 # 
@@ -301,7 +308,7 @@ write.csv(sample_sizes_all,here::here("output", "wp2_2", "Btables", paste0("samp
 #                    cholesterol, hypertension, ckd,obesity, diabetes, deprived, 
 #                    homeless, carehome, LD, housebound, NT2HF,NT2HF_cat,
 #                    substance_abuse, smi, non_english_sp),
-#     by= sex, 
+#     by= diag, 
 #     missing="no"
 #   )
 #   
@@ -353,7 +360,7 @@ write.csv(sample_sizes_all,here::here("output", "wp2_2", "Btables", paste0("samp
 # Check distributions of continuous variables -
 
 # Using TableOne - not available in OS
-# Table <- CreateTableOne(vars=convar, strata="sex", data=df1)
+# Table <- CreateTableOne(vars=convar, strata="diag", data=df1)
 # tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,minMax=TRUE)
 # write.csv(tab1,here::here("output", "wp2_2", "checks", paste0("check_WP2_2, COVID_",COVID,"_",Sys.Date(),".csv")))          
 
@@ -363,7 +370,7 @@ write.csv(sample_sizes_all,here::here("output", "wp2_2", "Btables", paste0("samp
 #   dat <- datasets[[nm]]
 # # includeNA=TRUE includes NA as a regular factor level and not missing
 #   
-#   Table <- CreateTableOne(vars=Vars, strata="sex", factorVars = FactorVars, data=dat,
+#   Table <- CreateTableOne(vars=Vars, strata="diag", factorVars = FactorVars, data=dat,
 #                           test=FALSE, smd=F)
 #   tab1 <- print(Table, quote=FALSE, smd=F, nonnormal=convar,cramVars="sex")
 #   

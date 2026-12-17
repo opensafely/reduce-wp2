@@ -33,6 +33,8 @@ all(!is.na(df$nt1_date))
 all(!is.na(df$nt1_result))
 all(!is.na(df$death_date))
 
+table(df$sex)
+
 counts <- data.frame(
   variable = "firstNPdate",
   count_NA = sum(is.na(df$nt1_date)),
@@ -41,8 +43,8 @@ counts <- data.frame(
 
 write.csv(counts,here::here("output", "wp2_2", "checks", paste0("check_no1stNPdate_", Sys.Date(), ".csv")))
 
-# # TEMP CODE - FOR DUMMY DATASET ONLY ###########################################
-# 
+# TEMP CODE - FOR DUMMY DATASET ONLY ###########################################
+
 # # Extracts all columns with "COPD" in their name
 # vars <- names(df)[grep("copd",names(df))]
 # vars
@@ -122,8 +124,8 @@ write.csv(counts,here::here("output", "wp2_2", "checks", paste0("check_no1stNPda
 # df9$imd_quintile<-"2"
 # df <- bind_rows(df,df8, df9)
 # rm(df2,df3,df4,df5,df6,df7,df8,df9)
-# 
-# # END OF TEMP CODE #############################################################
+
+# END OF TEMP CODE #############################################################
 
 
 # Start date and end dates define the population - applied by Charlotte 
@@ -156,7 +158,7 @@ counts <- data.frame(
   count = sum(df$np_pre_index==TRUE, na.rm = TRUE)
 )
 
-write.csv(counts,here::here("output", "wp2_2", "checks", paste0("NPtest_beforeindex", Sys.Date(), ".csv")))
+write.csv(counts,here::here("output", "wp2_2", "checks", paste0("ExcludeNPtest_beforeindex", Sys.Date(), ".csv")))
 
 
 
@@ -173,7 +175,7 @@ counts <- data.frame(
               na.rm = TRUE)
 )
 
-write.csv(counts,here::here("output", "wp2_2", "checks", paste0("check_HFdiag_beforecohortentry", Sys.Date(), ".csv")))
+write.csv(counts,here::here("output", "wp2_2", "checks", paste0("Exclude_HFdiag_beforecohortentry", Sys.Date(), ".csv")))
 
 
 # Exclude if before 
@@ -188,7 +190,7 @@ counts <- data.frame(
               na.rm = TRUE)
 )
 
-write.csv(counts,here::here("output", "wp2_2", "checks", paste0("check_BNPtest_beforecohortentry", Sys.Date(), ".csv")))
+write.csv(counts,here::here("output", "wp2_2", "checks", paste0("Exclude_BNPtest_beforecohortentry", Sys.Date(), ".csv")))
 
 
 # Exclude 
@@ -215,6 +217,42 @@ df <- df %>%
     dbp=diasbp_value
   )
 
+# Calculate bmi from height and weight if possible
+df <- df %>%
+  mutate(bmi = case_when(
+    !is.na(bmi) ~ bmi,
+    is.na(weight) | is.na(height) ~ NA_real_,
+    TRUE ~ weight / (height^2)
+  ))
+
+#Check for implausible values 
+
+df <- df %>%
+  mutate(implausible = case_when(
+    sbp > 300 | sbp < 50 ~ 1,
+    dbp > 160 | dbp < 30 ~ 1,
+    dbp > sbp ~ 1,
+    bmi > 100 | bmi < 10 ~ 1,
+    nt1_result==0|nt1_result==-1 ~ 1,
+    cholesterol<1.75|cholesterol>20 ~ 1,
+    TRUE ~ 0
+  ))
+
+# Check for implausible values
+sum(df$implausible==1)
+
+counts <- data.frame(
+  variable = "implausible value",
+  count = sum(df$implausible==1,
+              na.rm = TRUE)
+)
+
+write.csv(counts,here::here("output", "wp2_1", "checks", paste0("Exclude_implausible_cts", Sys.Date(), ".csv")))
+
+# Exclude 
+df <- df[df$implausible==1,]
+
+
 
 # Age
 df$age<- as.numeric(difftime(df$patient_index_date,df$birth_date, units="days"))/365.25
@@ -238,15 +276,11 @@ table(df$agecat3)
 summary(df$bmi)
 sum(df$bmi!=0, na.rm=TRUE)
 
-# Calculate bmi from height and weight if possible
-df <- df %>%
-  mutate(bmi = case_when(
-    !is.na(bmi) ~ bmi,
-    is.na(weight) | is.na(height) ~ NA_real_,
-    TRUE ~ weight / (height^2)
-  ))
+
 summary(df$bmi)
 sum(df$bmi!=0, na.rm=TRUE)
+
+
 jpeg(here::here("output","wp2_2","checks","bmi.jpeg"))
 
 hist(df$bmi)
@@ -458,7 +492,7 @@ write.csv(
 
 # Save file for analysis
 # Using feather as it compresses and preserves column types
-write_feather(df,here::here("output", "file4analysisWP2_2_COVID.feather"), row.names=FALSE)
+write_feather(df,here::here("output", "file4analysisWP2_2_COVID.feather"))
 #write_feather(df,here::here("analysis", "dummy data","dummyWP2.feather"))
 
 

@@ -6,7 +6,7 @@
 rm(list=ls()) 
 
 today=Sys.Date()
-
+today
 
 #install.packages("tableone")
 
@@ -36,6 +36,7 @@ COVID <- 1
 # Post_COVID
 #df <- read_feather(here::here("output", "file4analysisWP2_1_postCOVID.feather"))
 #COVID <- 0
+
 
 table(df$ethnicity_cat)
 

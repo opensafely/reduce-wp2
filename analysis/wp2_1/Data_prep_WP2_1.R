@@ -163,7 +163,7 @@ sum(is.na(df$first_hfsymptom_date))
 
 # Additional exclusions for WP2_1
 
-# Check first near symp is after index date 
+# Check first np near symp is after index date 
  
 sum(!is.na(df$np_near_symptom_first) & !is.na(df$patient_index_date) & df$np_near_symptom_first<df$patient_index_date)
 # 0
@@ -174,33 +174,31 @@ counts <- data.frame(
               na.rm = TRUE)
 )
 
-
-write.csv(counts,here::here("output", "wp2_1", "checks", paste0("check_1stNPnearHFsymp_beforeindex", Sys.Date(), ".csv")))
-
-
+write.csv(counts,here::here("output", "wp2_1", "checks", paste0("exclude_1stNPnearHFsymp_beforeindex", Sys.Date(), ".csv")))
 
 # Exclude if before.
 
 df<-df[!(!is.na(df$np_near_symptom_first) & !is.na(df$patient_index_date) & df$np_near_symptom_first<df$patient_index_date),]
 
 
-# Check no HF symptoms before patient_index_date
-sum(df$symptom_pre_index==TRUE)
-# 343
+# Check HF diagnosis is after first np near symptom date - Sensitivity analysis
+sum(!is.na(df$hf_diagnosis_date) & !is.na(df$np_near_symptom_first) & df$hf_diagnosis_date<df$np_near_symptom_first)
+
 counts <- data.frame(
-  count = sum(df$symptom_pre_index==TRUE, na.rm = TRUE)
+  variable = "hf_diagnosis date<np_near_symptom_first date",
+  count = sum(df$hf_diagnosis_date < df$np_near_symptom_first,
+              na.rm = TRUE)
 )
 
+write.csv(counts,here::here("output", "wp2_1", "checks", paste0("count_HFdiagbefore_1stNPnearHFsymp", Sys.Date(), ".csv")))
 
-write.csv(counts,here::here("output", "wp2_1", "checks", paste0("check_HFsymp_beforeindex", Sys.Date(), ".csv")))
+# Sensitivity analysis exclusion.
 
-# Exclude if before 
-df <- df[df$symptom_pre_index==FALSE,]
+#df<-df[!(!is.na(df$np_near_symptom_first) & !is.na(df$patient_index_date) & df$np_near_symptom_first<df$patient_index_date),]
 
-# Check HF diagnosis is after cohort entry date
+# Check HF diagnosis is after cohort entry date - Sensitivity analysis
 sum(!is.na(df$hf_diagnosis_date) & !is.na(df$first_hfsymptom_date) & df$hf_diagnosis_date<df$first_hfsymptom_date)
 # 518
-
 
 counts <- data.frame(
   variable = "hf_diagnosis_date < first_hfsymptom_date",
@@ -208,14 +206,12 @@ counts <- data.frame(
               na.rm = TRUE)
 )
 
+write.csv(counts,here::here("output", "wp2_1", "checks", paste0("Count_HFdiag_beforecohortentry", Sys.Date(), ".csv")))
 
-write.csv(counts,here::here("output", "wp2_1", "checks", paste0("check_HFdiag_beforecohortentry", Sys.Date(), ".csv")))
+# Sensitivity analysis exclusion.
 
+#df <-df[!(!is.na(df$hf_diagnosis_date) & !is.na(df$first_hfsymptom_date) & df$hf_diagnosis_date<df$first_hfsymptom_date),]
 
-# Exclude if before.
-nrow(df)
-df <-df[!(!is.na(df$hf_diagnosis_date) & !is.na(df$first_hfsymptom_date) & df$hf_diagnosis_date<df$first_hfsymptom_date),]
-nrow(df)
 
 table(df$np_near_symptom)
 
@@ -254,6 +250,39 @@ df <- df %>%
     dbp=diasbp_value
     )
 
+# Calculate bmi from height and weight if possible
+df <- df %>%
+  mutate(bmi = case_when(
+    !is.na(bmi) ~ bmi,
+    is.na(weight) | is.na(height) ~ NA_real_,
+    TRUE ~ weight / (height^2)
+  ))
+
+#Check for implausible values 
+
+df <- df %>%
+  mutate(implausible = case_when(
+    sbp > 300 | sbp < 50 ~ 1,
+    dbp > 160 | dbp < 30 ~ 1,
+    dbp > sbp ~ 1,
+    bmi > 95 | bmi < 10 ~ 1,
+    cholesterol<1.75|cholesterol>20 ~ 1,
+    TRUE ~ 0
+  ))
+
+# Check for implausibles
+sum(df$implausible==1)
+
+counts <- data.frame(
+  variable = "implausible value",
+  count = sum(df$implausible==1,
+              na.rm = TRUE)
+)
+
+write.csv(counts,here::here("output", "wp2_1", "checks", paste0("Exclude_implausible_cts", Sys.Date(), ".csv")))
+
+# Exclude 
+df <- df[df$implausible==1,]
 
 # Age
 df$age<- as.numeric(difftime(df$patient_index_date,df$birth_date, units="days"))/365.25
@@ -267,15 +296,6 @@ dev.off()
 
 # BMI
 summary(df$bmi)
-# Calculate bmi from height and weight if possible
-df <- df %>%
-  mutate(bmi = case_when(
-    !is.na(bmi) ~ bmi,
-    is.na(weight) | is.na(height) ~ NA_real_,
-    TRUE ~ weight / (height^2)
-  ))
-summary(df$bmi)
-
 
 jpeg(here::here("output","wp2_1","checks","bmi.jpeg"))
 
